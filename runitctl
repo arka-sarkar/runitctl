@@ -1,0 +1,49 @@
+#!/bin/bash
+
+if [ -n "$2" ]; then
+    if [ -d "/etc/runit/sv/$2" ]; then
+        case "$1" in
+            "enable")
+                echo "Enabling service $2 ..."
+                ln -s "/etc/runit/sv/$2" "/run/runit/service/"
+                ;;
+            "disable")
+                echo "Disabling service $2 ..."
+                rm -r "/run/runit/service/$2"
+                ;;
+            "start")
+                echo "Starting service $2 ..."
+                sv up "$2"
+                ;;
+            "stop")
+                echo "Stopping service $2 ..."
+                sv down "$2"
+                ;;
+            "restart")
+                echo "Restarting service $2 ..."
+                sv restart "$2"
+                ;;
+            "status")
+                sv status "$2"
+                ;; 
+            *)
+                echo "Unknown command: $1"
+                ;;
+        esac
+    else
+        echo "Sorry. Service $2 doesn't exist"
+    fi
+else
+    echo "This is one script to enable, disable, start, stop, restart and see status of the service."
+    echo -e "\nUsage: runitctl [command] [service]"
+    echo -e "\nCommands:"
+    echo "enable: enables the service."
+    echo "disable: disable the service."
+    echo "start: starts the service."
+    echo "stop: stops the service."
+    echo "restart: restarts the service."
+    echo "status: sees the status of the service."
+
+    echo -e "\nNOTE: In runit, enabling a service starts the service after some time. You can't start/stop a service unless the service is enabled."
+    echo "Disabling a service stops the service after some time."
+fi
