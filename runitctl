@@ -38,7 +38,7 @@ else
     echo -e "\nUsage: runitctl [command] [service]"
     echo -e "\nCommands:"
     echo "enable: enables the service."
-    echo "disable: disable the service."
+    echo "disable: disables the service."
     echo "start: starts the service."
     echo "stop: stops the service."
     echo "restart: restarts the service."
