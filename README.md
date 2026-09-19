@@ -1,6 +1,6 @@
 This is one script to enable, disable, start, stop, restart and see status of the service.
 
-Usage: runitctl [command] [service]
+Usage: ```runitctl [command] [service]```
 
 Commands:
   enable: enables the service.
